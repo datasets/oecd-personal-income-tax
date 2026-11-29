@@ -1,6 +1,6 @@
 Statutory personal income tax rates and modelled tax burdens for specified single-worker households in 38 OECD member countries, 2000-2025, from the OECD Tax Database and OECD Taxing Wages. Two tables: the top statutory personal income tax rate in each country and year, the earnings level where it starts (as a multiple of the average wage) and the marginal rates at that level; and, for a single person without children earning the average wage, the average tax wedge and the average income tax rate. Rates are percentages. Every value is OECD's own, copied unchanged. Source: OECD. Package licence: CC BY 4.0; see the licensing assessment.
 
-The data are updated annually from the OECD Data Explorer API: a monthly job fetches the tables and commits only when OECD's figures change (new years usually arrive in the spring, with OECD's Taxing Wages report).
+This is a frozen snapshot of OECD's figures as retrieved on 29 November 2026. OECD's API returned server errors to GitHub's automated runners, so there is no scheduled refresh; `scripts/fetch.mjs` and `scripts/build.mjs` rebuild it by hand from the current OECD data.
 
 ## What stands out
 
@@ -41,7 +41,7 @@ Under OECD's definition, total labour costs comprise gross wage earnings, employ
 - **Flat-rate systems.** In years with a single statutory rate (Estonia, Hungary from 2011, Czechia 2008-2020 and others in some years), that rate is also the top rate. OECD's reported statutory threshold can be zero or close to zero; allowances and credits mean this need not be the earnings level at which positive income tax becomes payable.
 - **Statutory rates and modelled liabilities.** The top statutory rate describes the tax schedule; surcharges and special regimes are included only as OECD's table includes them. The second table calculates average rates for a single person without children earning the average wage; it is not an observed average across taxpayers. OECD's calculations may use estimated wage inputs. All observations in this archive carry OECD's "Normal value" status, which does not establish that every underlying wage is final or unestimated.
 - **No arithmetic across OECD's measures.** The only aggregates here are OECD's own (`OECD_REP`, `EU22OECD`). The 38-country average in "What stands out" is a simple mean of `top_statutory_rate`, computed for this README (the command is in the repository's fact-check file); OECD publishes no average for this table.
-- **Revisions.** OECD revises past years from time to time; each refresh takes OECD's current figures.
+- **Revisions.** OECD revises past years from time to time; this snapshot holds the figures as of 29 November 2026.
 
 ## Source and licence
 
