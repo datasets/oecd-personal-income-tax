@@ -1,0 +1,38 @@
+# Fetches OECD's personal income tax tables from the OECD Data Explorer SDMX API and
+# rebuilds data/*.csv. OECD adds a year once a year (usually in the spring, with its
+# Taxing Wages report) and sometimes revises past years, so this runs on the 9th of
+# every month and commits only when the data changed. The refresh cadence declared in
+# datapackage.json is annual. The API sometimes answers HTTP 500; fetch.mjs retries.
+name: update
+on:
+  schedule:
+    - cron: "17 6 9 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch OECD tables
+        run: node scripts/fetch.mjs
+      - name: Build CSVs
+        run: node scripts/build.mjs
+      - name: Commit if the data changed
+        run: |
+          if git diff --quiet -- data/; then
+            echo "OECD data unchanged; nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Update personal income tax tables from OECD ($(date -u +%Y-%m-%d))"
+          git push

@@ -1,0 +1,228 @@
+{
+  "name": "oecd-personal-income-tax",
+  "title": "Personal Income Tax in OECD Countries: Top Rates, Thresholds and Tax Wedges, 2000-2025",
+  "description": "Personal income tax in the 38 OECD member countries, 2000-2025, from the OECD Tax Database and OECD Taxing Wages via the OECD Data Explorer API. Two tables: (1) the top statutory personal income tax rate (central and sub-central government combined, as OECD computes it), the earnings threshold where it first applies as a multiple of the average wage, the marginal income tax rate and income tax plus employee social security rate at that threshold, and the average wage in national currency and US dollars at PPP; (2) for a single person without children earning the average wage, the average tax wedge (percent of labour costs), the average income tax rate and the average rate of income tax plus employee social security contributions (percent of gross wages), with OECD's own OECD and EU averages. Rates are percentages; values are OECD's, unchanged. Updated annually. Source: OECD (CC BY 4.0).",
+  "status": "monitored",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International. OECD's Terms and Conditions (https://www.oecd.org/en/about/terms-conditions.html, linked from the copyright notice in the OECD Data Explorer) make OECD data available under CC BY 4.0. Credit: OECD Tax Database and OECD Taxing Wages. See archive/PROVENANCE.md.",
+      "path": "https://www.oecd.org/en/about/terms-conditions.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OECD Tax Database: Personal income tax (PIT) - top statutory and marginal tax rate (OECD Data Explorer dataflow OECD.CTP.TPS:DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH)",
+      "path": "https://sdmx.oecd.org/public/rest/dataflow/OECD.CTP.TPS/DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH/latest"
+    },
+    {
+      "title": "OECD Taxing Wages: Labour taxation - OECD comparative country indicators (OECD Data Explorer dataflow OECD.CTP.TPS:DSD_TAX_WAGES_COMP@DF_TW_COMP)",
+      "path": "https://sdmx.oecd.org/public/rest/dataflow/OECD.CTP.TPS/DSD_TAX_WAGES_COMP@DF_TW_COMP/latest"
+    },
+    {
+      "title": "OECD Data Explorer SDMX API (how the data were retrieved)",
+      "path": "https://sdmx.oecd.org/public/rest/"
+    },
+    {
+      "title": "OECD Data Explorer (browse the same tables)",
+      "path": "https://data-explorer.oecd.org/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "resources": [
+    {
+      "path": "data/top-rates.csv",
+      "name": "top-rates",
+      "title": "Top statutory personal income tax rate, its threshold and marginal rates at the threshold, by country and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code of the OECD member country (OECD REF_AREA code)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name, as given in OECD's codelist."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Tax year (OECD TIME_PERIOD)."
+          },
+          {
+            "name": "top_statutory_rate",
+            "type": "number",
+            "description": "Top statutory personal income tax rate, percent (OECD measure TS_PIT, general government: central and sub-central rates combined as OECD computes them). Empty for France 2013 and Latvia 2025 (withheld, see README)."
+          },
+          {
+            "name": "top_rate_threshold_aw",
+            "type": "number",
+            "description": "Earnings threshold at which the top statutory rate first applies, as a multiple of the average wage (OECD measure TS_PIT_TH, unit 'Factor of average annual wage'). Can be 0 or close to 0 in flat-rate systems."
+          },
+          {
+            "name": "marginal_pit_rate_at_threshold",
+            "type": "number",
+            "description": "Marginal personal income tax rate at the top-rate earnings threshold for a single person without dependants, percent of gross wage earnings (OECD measure PIT_R_TH): derived from a unit increase in gross earnings, so allowances and credits that phase out are included."
+          },
+          {
+            "name": "marginal_pit_ssc_rate_at_threshold",
+            "type": "number",
+            "description": "Marginal personal income tax plus employee social security contribution rate at the top-rate earnings threshold, percent of gross wage earnings (OECD measure PIT_SSC_R_TH)."
+          },
+          {
+            "name": "average_wage_national_currency",
+            "type": "number",
+            "description": "Average annual gross wage, national currency at current prices (OECD measure WGE, unit XDC). Euro-area countries are in euros for every year, including years before they adopted the euro (Estonia 2000: 3,930.57)."
+          },
+          {
+            "name": "average_wage_usd_ppp",
+            "type": "number",
+            "description": "Average annual gross wage, US dollars converted at purchasing power parities (OECD measure WGE, unit USD_PPP)."
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/tax-wedge.csv",
+      "name": "tax-wedge",
+      "title": "Average tax wedge and average income tax rates at the average wage (single person, no children), by country and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code of the OECD member country, or OECD_REP (OECD average country) or EU22OECD (the 22 EU countries in the OECD), as coded by OECD."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or group name, as given in OECD's codelist."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Tax year (OECD TIME_PERIOD)."
+          },
+          {
+            "name": "average_tax_wedge",
+            "type": "number",
+            "description": "Average tax wedge: income tax plus employee and employer social security contributions (and payroll taxes) minus cash benefits, as a percent of total labour costs (OECD measure AV_TW, unit 'Percentage of labour costs'). Single person, no children, earning 100% of the average wage."
+          },
+          {
+            "name": "average_income_tax_rate",
+            "type": "number",
+            "description": "Average income tax rate, percent of gross wage earnings (OECD measure AV_ITR). Single person, no children, 100% of the average wage."
+          },
+          {
+            "name": "average_income_tax_and_employee_ssc_rate",
+            "type": "number",
+            "description": "Average rate of income tax and employee social security contributions, percent of gross wage earnings (OECD measure AV_RITEESSC). Single person, no children, 100% of the average wage."
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "top-rates-selected",
+      "title": "Top statutory personal income tax rate, selected OECD countries, 2000-2025 (%)",
+      "resources": [
+        "top-rates"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": {
+              "field": "country_code",
+              "oneOf": [
+                "JPN",
+                "DNK",
+                "FRA",
+                "GBR",
+                "DEU",
+                "USA"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.top_statutory_rate) && datum.top_statutory_rate !== ''"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.75
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d"
+            }
+          },
+          "y": {
+            "field": "top_statutory_rate",
+            "type": "quantitative",
+            "scale": {
+              "zero": false
+            },
+            "axis": {
+              "title": "Top statutory rate (%)"
+            }
+          },
+          "color": {
+            "field": "country",
+            "type": "nominal",
+            "title": null
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "type": "nominal"
+            },
+            {
+              "field": "year",
+              "type": "quantitative",
+              "format": "d"
+            },
+            {
+              "field": "top_statutory_rate",
+              "type": "quantitative",
+              "format": ".2f"
+            },
+            {
+              "field": "top_rate_threshold_aw",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "threshold (x average wage)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

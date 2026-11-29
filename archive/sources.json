@@ -1,0 +1,36 @@
+{
+  "retrieved": "2026-11-29",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "pit-top-rate.csv",
+      "dataflow": "OECD.CTP.TPS:DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH(1.0)",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "bytes": 2635634,
+      "sha256": "1dae4004065576957b709d46c0f988762f4d6e0c303fe394540bf8151bad2cca",
+      "rows": 5928
+    },
+    {
+      "name": "pit-top-rate-structure.xml",
+      "dataflow": "OECD.CTP.TPS:DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH(1.0)",
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.CTP.TPS/DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH/1.0?references=all",
+      "bytes": 1532257,
+      "sha256": "500a338c66e079a97791fc8bfbeb7b2cf0c552b5231717e2a3b69cd26463c478"
+    },
+    {
+      "name": "taxing-wages.csv",
+      "dataflow": "OECD.CTP.TPS:DSD_TAX_WAGES_COMP@DF_TW_COMP(2.1)",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,2.1/.AV_TW+AV_ITR+AV_RITEESSC..S_C0.AW100._Z.A?dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "bytes": 1159081,
+      "sha256": "9af7c720e5f09fd9879d3fcbf9b44cf182d0c52c225a53925f08c1afd4e48b03",
+      "rows": 3120
+    },
+    {
+      "name": "taxing-wages-structure.xml",
+      "dataflow": "OECD.CTP.TPS:DSD_TAX_WAGES_COMP@DF_TW_COMP(2.1)",
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.CTP.TPS/DSD_TAX_WAGES_COMP@DF_TW_COMP/2.1?references=all",
+      "bytes": 1352232,
+      "sha256": "aebccaaa951c628853bfcb9c77fb64897d483a099731c1cd9bd7d33067cd61cd"
+    }
+  ]
+}
