@@ -79,7 +79,7 @@ function write(file, columns, rows) {
 const WITHHELD = {
   // Published as top statutory rate 122.796992%, threshold 0.51705 times the average
   // wage, marginal rates 111.94% and 125.74%: out of line with 2012 (54.4%, 15.5x) and
-  // 2014 (54.5%, 15.1x); a rate above 100% cannot be a statutory rate.
+  // 2014 (54.5%, 15.1x); these values are treated as a suspected source anomaly, not a confirmed OECD error.
   "FRA|2013": ["top_statutory_rate", "top_rate_threshold_aw", "marginal_pit_rate_at_threshold", "marginal_pit_ssc_rate_at_threshold"],
   // Published as top statutory rate 0, threshold 0, marginal PIT rate 0 and marginal
   // PIT+SSC rate 10.5 (the employee SSC rate alone): Latvia levies a progressive income
