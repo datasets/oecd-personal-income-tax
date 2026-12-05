@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-11-29",
+  "retrieved": "2026-12-05",
   "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
   "files": [
     {
@@ -14,8 +14,8 @@
       "name": "pit-top-rate-structure.xml",
       "dataflow": "OECD.CTP.TPS:DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH(1.0)",
       "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.CTP.TPS/DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH/1.0?references=all",
-      "bytes": 1532257,
-      "sha256": "500a338c66e079a97791fc8bfbeb7b2cf0c552b5231717e2a3b69cd26463c478"
+      "bytes": 1532259,
+      "sha256": "93fc6d3b72de42137ce342e1b9cf6aece49b3f94400bcc88900f7217223254a0"
     },
     {
       "name": "taxing-wages.csv",
@@ -29,8 +29,8 @@
       "name": "taxing-wages-structure.xml",
       "dataflow": "OECD.CTP.TPS:DSD_TAX_WAGES_COMP@DF_TW_COMP(2.1)",
       "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.CTP.TPS/DSD_TAX_WAGES_COMP@DF_TW_COMP/2.1?references=all",
-      "bytes": 1352232,
-      "sha256": "aebccaaa951c628853bfcb9c77fb64897d483a099731c1cd9bd7d33067cd61cd"
+      "bytes": 1352233,
+      "sha256": "a1b679b5e1a0ab67ab1f58477a0d7fcd28b7ceba5f84a81c3f6423bdc4bb9aff"
     }
   ]
 }
