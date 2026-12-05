@@ -1,6 +1,6 @@
 Statutory personal income tax rates and modelled tax burdens for specified single-worker households in 38 OECD member countries, 2000-2025, from the OECD Tax Database and OECD Taxing Wages. Two tables: the top statutory personal income tax rate in each country and year, the earnings level where it starts (as a multiple of the average wage) and the marginal rates at that level; and, for a single person without children earning the average wage, the average tax wedge and the average income tax rate. Rates are percentages. Every value is OECD's own, copied unchanged. Source: OECD. Package licence: CC BY 4.0; see the licensing assessment.
 
-This is a snapshot of OECD's figures as retrieved on 29 November 2026; the data refreshes on a schedule (see Upkeep).
+This is a snapshot of OECD's figures as retrieved on 29 November 2026; updated quarterly (see Upkeep).
 
 ## What stands out
 
