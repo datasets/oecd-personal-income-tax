@@ -1,6 +1,6 @@
 Statutory personal income tax rates and modelled tax burdens for specified single-worker households in 38 OECD member countries, 2000-2025, from the OECD Tax Database and OECD Taxing Wages. Two tables: the top statutory personal income tax rate in each country and year, the earnings level where it starts (as a multiple of the average wage) and the marginal rates at that level; and, for a single person without children earning the average wage, the average tax wedge and the average income tax rate. Rates are percentages. Every value is OECD's own, copied unchanged. Source: OECD. Package licence: CC BY 4.0; see the licensing assessment.
 
-This is a frozen snapshot of OECD's figures as retrieved on 29 November 2026. OECD's API returned server errors to GitHub's automated runners, so there is no scheduled refresh; `scripts/fetch.mjs` and `scripts/build.mjs` rebuild it by hand from the current OECD data.
+This is a snapshot of OECD's figures as retrieved on 29 November 2026; the data refreshes on a schedule (see Upkeep).
 
 ## What stands out
 
@@ -48,3 +48,7 @@ Under OECD's definition, total labour costs comprise gross wage earnings, employ
 Source: OECD, OECD Tax Database (personal income tax: top statutory and marginal tax rate) and OECD Taxing Wages (comparative country indicators), retrieved from the OECD Data Explorer API, https://sdmx.oecd.org/public/rest/ (dataflows `OECD.CTP.TPS:DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH` and `OECD.CTP.TPS:DSD_TAX_WAGES_COMP@DF_TW_COMP`). The same tables can be browsed at https://data-explorer.oecd.org/. `archive/PROVENANCE.md` lists the requests and checksums; `scripts/fetch.mjs` downloads the data and `scripts/build.mjs` rebuilds the CSVs.
 
 Licence: Creative Commons Attribution 4.0 International (CC BY 4.0) is our licensing choice for this package, not a quotation of an explicit licence designation for these source tables. Our assessment is that OECD's data terms permit redistribution and adaptation with attribution: https://www.oecd.org/en/about/terms-conditions.html. Please cite: OECD (2026), OECD Tax Database and Taxing Wages, https://sdmx.oecd.org/public/rest/ (accessed 2026-11-29). This dataset is a reformatting of OECD's tables and is not an official OECD product.
+
+## Upkeep
+
+Living: a GitHub Actions workflow (`.github/workflows/update.yml`) re-fetches the source every quarter (13th to 18th of January, April, July and October) and rebuilds `data/`. Source endpoint: the `OECD.CTP.TPS` dataflows for top personal income tax rates and Taxing Wages on the OECD Data Explorer SDMX API (`https://sdmx.oecd.org/public/rest/`, no key). The fetch uses curl, waits 15 seconds between requests and retries when OECD answers 429 or 500. If the data changed, the workflow pushes a `refresh/<date>` branch and opens an issue rather than committing to main, because this README and the view descriptions quote dated figures: update them, fact-check any changed headline number, then merge. The build stops if the structure or the numbers stop making sense. To refresh by hand, run `node scripts/fetch.mjs` and `node scripts/build.mjs`.
