@@ -1,7 +1,7 @@
 {
   "name": "oecd-personal-income-tax",
-  "title": "OECD Income Tax Rates, Thresholds and Tax Wedges, 2000–2025",
-  "description": "Top statutory income tax rates and earnings thresholds in OECD countries, plus tax burdens for a single childless worker earning the average wage. Annual observations for 2000–2025 from OECD; coverage varies.",
+  "title": "Income Tax Rates in OECD Countries",
+  "description": "Japan, Denmark and France tax top earners at about 55%, more than three times Hungary's 15%. Top income tax rates, the earnings where they start, and the tax taken from an average worker's wage, for 38 OECD countries since 2000.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -144,81 +144,79 @@
   ],
   "views": [
     {
-      "name": "top-rates-selected",
-      "title": "Top statutory personal income tax rate, selected OECD countries, 2000-2025 (%)",
+      "name": "top-rates-2025",
+      "title": "Top income tax rates in rich countries range from 15% in Hungary to 56% in Japan",
+      "description": "Top statutory personal income tax rate, central and local combined, OECD countries, 2025 (Latvia withheld).",
       "resources": [
         "top-rates"
       ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
-        "height": 340,
+        "height": 620,
         "transform": [
           {
-            "filter": {
-              "field": "country_code",
-              "oneOf": [
-                "JPN",
-                "DNK",
-                "FRA",
-                "GBR",
-                "DEU",
-                "USA"
-              ]
+            "filter": "datum.year == 2025 && isValid(datum.top_statutory_rate) && datum.top_statutory_rate !== ''"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
             }
           },
           {
-            "filter": "isValid(datum.top_statutory_rate) && datum.top_statutory_rate !== ''"
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 3,
+              "fontSize": 11
+            },
+            "encoding": {
+              "text": {
+                "field": "top_statutory_rate",
+                "type": "quantitative",
+                "format": ".0f"
+              }
+            }
           }
         ],
-        "mark": {
-          "type": "line",
-          "strokeWidth": 1.75
-        },
         "encoding": {
-          "x": {
-            "field": "year",
-            "type": "quantitative",
-            "axis": {
-              "title": null,
-              "format": "d"
-            }
-          },
           "y": {
-            "field": "top_statutory_rate",
-            "type": "quantitative",
-            "scale": {
-              "zero": false
-            },
-            "axis": {
-              "title": "Top statutory rate (%)"
-            }
-          },
-          "color": {
             "field": "country",
             "type": "nominal",
-            "title": null
+            "title": null,
+            "sort": "-x"
+          },
+          "x": {
+            "field": "top_statutory_rate",
+            "type": "quantitative",
+            "title": "Top income tax rate (%)",
+            "scale": {
+              "domain": [
+                0,
+                60
+              ]
+            }
           },
           "tooltip": [
             {
               "field": "country",
-              "type": "nominal"
-            },
-            {
-              "field": "year",
-              "type": "quantitative",
-              "format": "d"
+              "type": "nominal",
+              "title": "Country"
             },
             {
               "field": "top_statutory_rate",
               "type": "quantitative",
-              "format": ".2f"
+              "format": ".1f",
+              "title": "Top rate (%)"
             },
             {
               "field": "top_rate_threshold_aw",
               "type": "quantitative",
-              "format": ".2f",
-              "title": "threshold (x average wage)"
+              "format": ".1f",
+              "title": "Starts at (times average wage)"
             }
           ]
         }

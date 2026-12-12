@@ -1,4 +1,4 @@
-Top statutory income tax rates and earnings thresholds in OECD countries, plus tax burdens for a single childless worker earning the average wage. Annual observations for 2000–2025 from OECD; coverage varies.
+Japan, Denmark and France tax top earners at about 55%, more than three times Hungary's 15%. Top income tax rates, the earnings where they start, and the tax taken from an average worker's wage, for 38 OECD countries since 2000.
 
 ## Coverage and sources
 
