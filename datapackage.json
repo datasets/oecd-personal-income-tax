@@ -159,38 +159,12 @@
             "filter": "datum.year == 2025 && isValid(datum.top_statutory_rate) && datum.top_statutory_rate !== ''"
           }
         ],
-        "layer": [
-          {
-            "mark": {
-              "type": "bar",
-              "color": "#111827"
-            }
-          },
-          {
-            "mark": {
-              "type": "text",
-              "align": "left",
-              "dx": 3,
-              "fontSize": 11
-            },
-            "encoding": {
-              "text": {
-                "field": "top_statutory_rate",
-                "type": "quantitative",
-                "format": ".0f"
-              }
-            }
-          }
-        ],
         "encoding": {
           "y": {
             "field": "country",
             "type": "nominal",
             "title": null,
-            "sort": {
-              "field": "top_statutory_rate",
-              "order": "descending"
-            }
+            "sort": "-x"
           },
           "x": {
             "field": "top_statutory_rate",
@@ -222,6 +196,10 @@
               "title": "Starts at (times average wage)"
             }
           ]
+        },
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
         }
       }
     }
