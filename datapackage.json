@@ -187,7 +187,10 @@
             "field": "country",
             "type": "nominal",
             "title": null,
-            "sort": "-x"
+            "sort": {
+              "field": "top_statutory_rate",
+              "order": "descending"
+            }
           },
           "x": {
             "field": "top_statutory_rate",
