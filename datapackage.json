@@ -19,10 +19,6 @@
       "path": "https://sdmx.oecd.org/public/rest/dataflow/OECD.CTP.TPS/DSD_TAX_WAGES_COMP@DF_TW_COMP/latest"
     },
     {
-      "title": "OECD Data Explorer SDMX API (how the data were retrieved)",
-      "path": "https://sdmx.oecd.org/public/rest/"
-    },
-    {
       "title": "OECD Data Explorer (browse the same tables)",
       "path": "https://data-explorer.oecd.org/"
     }
