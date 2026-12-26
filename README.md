@@ -1,4 +1,4 @@
-Japan, Denmark and France tax top earners at about 55%, more than three times Hungary's 15%. Top income tax rates, the earnings where they start, and the tax taken from an average worker's wage, for 38 OECD countries since 2000.
+Japan, Denmark, France and Austria have top income tax rates of 55 to 56%, more than three times Hungary's 15%. Top income tax rates, the earnings where they start, and the tax taken from an average worker's wage, for 38 OECD countries since 2000.
 
 ## Coverage and sources
 
@@ -8,7 +8,7 @@ This is a snapshot of OECD's figures as retrieved on 29 November 2026; updated q
 
 ## What stands out
 
-Among the 37 OECD countries with retained observations for 2025, Japan had the highest combined central and sub-central top statutory personal income tax rate, as OECD computes it: 55.945%, just above Denmark (55.904%) and France (55.368%). Latvia's observation is withheld. The top-rate threshold was 1.24 times the average wage in Denmark, 7.67 times in Japan and 12.94 times in France.
+Among the 37 OECD countries with retained observations for 2025, Japan had the highest combined central and sub-central top statutory personal income tax rate, as OECD computes it: 55.945%, just above Denmark (55.904%), France (55.368%) and Austria (55%). Latvia's observation is withheld. The top-rate threshold was 1.24 times the average wage in Denmark, 7.67 times in Japan, 12.94 times in France and 17.44 times in Austria.
 
 Top rates fell in the 2000s and have partly come back. For the fixed set of 38 countries that were OECD members in 2025, the simple unweighted mean top statutory rate was 44.3% in 2000, reached its minimum among complete years in 2000-2025 at 39.3% in 2009, and was 42.8% in 2024. The complete-panel comparison excludes 2013 and 2025 because France and Latvia, respectively, are withheld (see below); no missing rates are imputed. Thus 2024 is the latest year with all 38 rates.
 
